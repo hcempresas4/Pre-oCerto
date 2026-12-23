@@ -1,0 +1,637 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado do utilizador autenticado com controlo de função RBAC e ligação opcional a loja.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["consumer", "cooperator", "store", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "storeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cooperatorAuthId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketCollaboratorAuthId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "province": { "type": "string", "maxLength": 64 },
+        "municipality": { "type": "string", "maxLength": 64 },
+        "locationConsent": { "type": "boolean" },
+        "promoAlertsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "accountStatus", "locationConsent", "createdAt", "updatedAt"]
+    },
+    "SpecificMarket": {
+      "title": "SpecificMarket",
+      "description": "Mercado ou complexo comercial específico (ex.: Kikolo Shopping, Lindeza, Cidade da China, Cidade do Século), gerido exclusivamente pelo administrador principal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 280000 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "district": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "street": { "type": "string", "maxLength": 160 },
+        "buildingRef": { "type": "string", "maxLength": 160 },
+        "howToGetThere": { "type": "string", "maxLength": 500 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "openingHours": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "province", "municipality", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MarketCollaborator": {
+      "title": "MarketCollaborator",
+      "description": "Autorização de colaborador de mercados específicos com lista explícita de mercados atribuídos pelo administrador principal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "assignedMarketIds": { "type": "array" },
+        "authorizedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorizedByEmail": { "type": "string", "maxLength": 160 },
+        "claimedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "email", "status", "assignedMarketIds", "authorizedByUid", "createdAt", "updatedAt"]
+    },
+    "AuthorizedCooperator": {
+      "title": "AuthorizedCooperator",
+      "description": "Autorização manual criada exclusivamente por administradores para conceder papel de cooperador a um email Google.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "authorizedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorizedByEmail": { "type": "string", "maxLength": 160 },
+        "claimedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "email", "status", "authorizedByUid", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categorias, subcategorias e níveis adicionais geridos dinamicamente pela administração.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "shortName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 280000 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "parentCategoryId": { "type": "string", "maxLength": 64 },
+        "level": { "type": "number" },
+        "subcategories": { "type": "array" },
+        "nestedSubcategories": { "type": "object" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "shortName", "subcategories", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SoughtProduct": {
+      "title": "SoughtProduct",
+      "description": "Procura agrupada gerada automaticamente por pesquisas sem resultados de consumidores.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupKey": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "rawQueries": { "type": "array" },
+        "brand": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 80 },
+        "sizeOrCapacity": { "type": "string", "maxLength": 80 },
+        "characteristics": { "type": "string", "maxLength": 240 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "referenceImageUrl": { "type": "string", "maxLength": 280000 },
+        "province": { "type": "string", "maxLength": 64 },
+        "municipality": { "type": "string", "maxLength": 64 },
+        "searchCount": { "type": "number" },
+        "interestedCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["searching", "partially_fulfilled", "found"] },
+        "matchedProductId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchedOfferId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchedStoreName": { "type": "string", "maxLength": 120 },
+        "matchedPriceKz": { "type": "number" },
+        "lastInterestAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupKey", "displayName", "searchCount", "interestedCount", "status", "lastInterestAt", "createdAt", "updatedAt"]
+    },
+    "SoughtWatcher": {
+      "title": "SoughtWatcher",
+      "description": "Associação sem PII entre consumidor e pesquisa sem resultados, com controlo de notificação única.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "soughtId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "queryText": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "province": { "type": "string", "maxLength": 64 },
+        "municipality": { "type": "string", "maxLength": 64 },
+        "notified": { "type": "boolean" },
+        "notifiedAt": { "type": "string", "format": "date-time" },
+        "matchedProductId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchedOfferId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "soughtId", "queryText", "notified", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Denúncia de consumidores sobre preço incorreto, produto inexistente ou informação enganosa.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterEmail": { "type": "string", "maxLength": 160 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["product", "offer", "store"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetLabel": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "reasonType": { "type": "string", "enum": ["wrong_price", "nonexistent_product", "misleading_info", "wrong_store_info"] },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "under_review", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "resolvedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resolvedByEmail": { "type": "string", "maxLength": 160 },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "targetType", "targetId", "targetLabel", "reasonType", "description", "status", "createdAt", "updatedAt"]
+    },
+    "StoreApplication": {
+      "title": "StoreApplication",
+      "description": "Candidatura pública de um estabelecimento físico para se tornar loja verificada.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "commercialName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "legalName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nif": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "openingHours": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "categoryIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "under_review", "correction_requested", "approved", "rejected", "suspended"] },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "reviewedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewedByEmail": { "type": "string", "maxLength": 160 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "approvedStoreId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "ownerEmail", "commercialName", "legalName", "nif", "phone", "province", "municipality", "address", "status", "createdAt", "updatedAt"]
+    },
+    "PrivateDocument": {
+      "title": "PrivateDocument",
+      "description": "Documento legal ou fotografia privada de candidatura ou evidência, acessível apenas ao titular e administradores.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["store_photo", "license_alvara", "owner_id", "legitimacy_doc", "price_evidence"] },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "dataUrl": { "type": "string", "maxLength": 350000 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "docType", "fileName", "createdAt"]
+    },
+    "CooperatorSubmission": {
+      "title": "CooperatorSubmission",
+      "description": "Submissão de novo produto ou alteração pendente enviada por cooperador para aprovação administrativa.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cooperatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cooperatorName": { "type": "string", "maxLength": 120 },
+        "cooperatorEmail": { "type": "string", "maxLength": 160 },
+        "actionType": { "type": "string", "enum": ["new", "edit"] },
+        "targetOfferId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetProductId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "previousPriceKz": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "correction_requested"] },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "referenceCode": { "type": "string", "maxLength": 80 },
+        "equivalenceKey": { "type": "string", "minLength": 3, "maxLength": 140, "pattern": "^[a-z0-9_\\-]+$" },
+        "sizeOrCapacity": { "type": "string", "maxLength": 80 },
+        "specifications": { "type": "object" },
+        "imageDataUrl": { "type": "string", "maxLength": 280000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "evidenceDataUrl": { "type": "string", "maxLength": 280000 },
+        "normalPriceKz": { "type": "number" },
+        "promoPriceKz": { "type": "number" },
+        "hasPromotion": { "type": "boolean" },
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "storePhone": { "type": "string", "maxLength": 32 },
+        "allowPhoneDisplay": { "type": "boolean" },
+        "collectedAt": { "type": "string", "maxLength": 32 },
+        "availabilityStatus": { "type": "string", "enum": ["available", "low_stock", "out_of_stock", "needs_confirmation"] },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "reviewedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewedByEmail": { "type": "string", "maxLength": 160 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "cooperatorUid", "cooperatorName", "cooperatorEmail", "actionType", "status", "productName", "categoryId", "brand", "model", "equivalenceKey", "normalPriceKz", "hasPromotion", "storeName", "province", "municipality", "address", "allowPhoneDisplay", "collectedAt", "availabilityStatus", "createdAt", "updatedAt"]
+    },
+    "PriceHistoryEntry": {
+      "title": "PriceHistoryEntry",
+      "description": "Histórico imutável de alterações de preço.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 160 },
+        "storeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeName": { "type": "string", "maxLength": 120 },
+        "previousPriceKz": { "type": "number" },
+        "newPriceKz": { "type": "number" },
+        "promoPriceKz": { "type": "number" },
+        "changedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "changedByRole": { "type": "string", "enum": ["consumer", "cooperator", "store", "admin"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "offerId", "productId", "storeId", "newPriceKz", "changedByUid", "changedByRole", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registo imutável de auditoria para publicações, aprovações, rejeições, correções, denúncias e alterações.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityType": { "type": "string", "enum": ["store", "store_application", "product", "offer", "cooperator_auth", "cooperator_submission", "category", "report", "sought_product", "market", "market_collaborator"] },
+        "entityId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "status": { "type": "string", "maxLength": 40 },
+        "previousStatus": { "type": "string", "maxLength": 40 },
+        "newStatus": { "type": "string", "maxLength": 40 },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["consumer", "cooperator", "store", "admin"] },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "changesSummary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityType", "entityId", "action", "actorUid", "actorRole", "createdAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Produto guardado nos favoritos de um consumidor.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 80 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "categoryId", "createdAt", "updatedAt"]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "Registo de pesquisa realizada por um consumidor autenticado.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "term": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "province": { "type": "string", "maxLength": 64 },
+        "municipality": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "term", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Notificação individual de um utilizador.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "system",
+            "price_alert",
+            "promo_alert",
+            "availability",
+            "account",
+            "product_found",
+            "submission_approved",
+            "submission_rejected",
+            "correction_requested",
+            "product_to_confirm",
+            "product_unavailable",
+            "admin_notice"
+          ]
+        },
+        "read": { "type": "boolean" },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "targetView": { "type": "string", "maxLength": 40 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "soughtId": { "type": "string", "maxLength": 128 },
+        "imageUrl": { "type": "string", "maxLength": 280000 },
+        "priceKz": { "type": "number" },
+        "normalPriceKz": { "type": "number" },
+        "storeName": { "type": "string", "maxLength": 120 },
+        "marketId": { "type": "string", "maxLength": 128 },
+        "marketName": { "type": "string", "maxLength": 120 },
+        "promoEndAt": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt", "updatedAt"]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Registo interno de administradores autorizados.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Loja física legalizada e verificada para consulta e compra presencial.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "legalName": { "type": "string", "maxLength": 160 },
+        "nif": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 600 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "openingHours": { "type": "string", "maxLength": 120 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "coverImageUrl": { "type": "string", "maxLength": 280000 },
+        "categoryIds": { "type": "array" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "province", "municipality", "address", "ownerId", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produto canónico do catálogo com chave de equivalência e especificações adaptadas à categoria.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "subSubcategory": { "type": "string", "maxLength": 80 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "referenceCode": { "type": "string", "maxLength": 80 },
+        "equivalenceKey": { "type": "string", "minLength": 3, "maxLength": 140, "pattern": "^[a-z0-9_\\-]+$" },
+        "sizeOrCapacity": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 280000 },
+        "specifications": { "type": "object" },
+        "ownerStoreId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketName": { "type": "string", "maxLength": 120 },
+        "publicationOrigin": { "type": "string", "enum": ["admin", "verified_store", "cooperator", "specific_market"] },
+        "status": { "type": "string", "enum": ["pending", "active", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "categoryId", "brand", "model", "equivalenceKey", "publicationOrigin", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Preço em Kwanzas de um produto numa loja física ou mercado específico, com confirmação a cada 30 dias.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equivalenceKey": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9_\\-]+$" },
+        "storeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "storeAddress": { "type": "string", "maxLength": 240 },
+        "storePhone": { "type": "string", "maxLength": 32 },
+        "isStoreVerified": { "type": "boolean" },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "subSubcategory": { "type": "string", "maxLength": 80 },
+        "marketId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketName": { "type": "string", "maxLength": 120 },
+        "internalStoreName": { "type": "string", "maxLength": 120 },
+        "spaceNumber": { "type": "string", "maxLength": 60 },
+        "block": { "type": "string", "maxLength": 60 },
+        "floor": { "type": "string", "maxLength": 60 },
+        "corridor": { "type": "string", "maxLength": 60 },
+        "section": { "type": "string", "maxLength": 80 },
+        "internalReference": { "type": "string", "maxLength": 240 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "municipality": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "normalPriceKz": { "type": "number" },
+        "promoPriceKz": { "type": "number" },
+        "hasPromotion": { "type": "boolean" },
+        "promoStartAt": { "type": "string", "maxLength": 32 },
+        "promoEndAt": { "type": "string", "maxLength": 32 },
+        "availabilityStatus": { "type": "string", "enum": ["available", "low_stock", "out_of_stock", "needs_confirmation"] },
+        "publicationOrigin": { "type": "string", "enum": ["admin", "verified_store", "cooperator", "specific_market"] },
+        "status": { "type": "string", "enum": ["pending", "active", "expired", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "collectedAt": { "type": "string", "maxLength": 32 },
+        "lastConfirmedAt": { "type": "string", "format": "date-time" },
+        "expiresConfirmAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "equivalenceKey", "storeId", "storeName", "province", "municipality", "normalPriceKz", "hasPromotion", "availabilityStatus", "publicationOrigin", "status", "createdBy", "lastConfirmedAt", "expiresConfirmAt", "createdAt", "updatedAt"]
+    },
+    "ShoppingList": {
+      "title": "ShoppingList",
+      "description": "Lista de compras privada do consumidor para comparação total por loja e cálculo de poupança.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "items": { "type": "array" },
+        "transportPerStoreKz": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "items", "createdAt", "updatedAt"]
+    },
+    "ProductRequest": {
+      "title": "ProductRequest",
+      "description": "Pedido manual de inclusão de produto submetido por consumidor para revisão.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 80 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "province": { "type": "string", "maxLength": 64 },
+        "municipality": { "type": "string", "maxLength": 64 },
+        "details": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "published", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "categoryId", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis privados de utilizador com isolamento estrito de PII e função RBAC."
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Produtos guardados como favoritos pelo consumidor."
+    },
+    "/users/{userId}/searchHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryEntry" },
+      "description": "Histórico de pesquisas do consumidor autenticado."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Notificações e alertas individuais do utilizador."
+    },
+    "/users/{userId}/shoppingLists/{listId}": {
+      "schema": { "$ref": "#/entities/ShoppingList" },
+      "description": "Listas de compras privadas do consumidor (Quanto posso poupar?)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Lista interna de administradores do PreçoCerto."
+    },
+    "/authorizedCooperators/{authId}": {
+      "schema": { "$ref": "#/entities/AuthorizedCooperator" },
+      "description": "Emails Google autorizados manualmente pela administração para função de cooperador."
+    },
+    "/markets/{marketId}": {
+      "schema": { "$ref": "#/entities/SpecificMarket" },
+      "description": "Mercados específicos geridos exclusivamente pelo administrador principal."
+    },
+    "/marketCollaborators/{collabId}": {
+      "schema": { "$ref": "#/entities/MarketCollaborator" },
+      "description": "Colaboradores autorizados para publicar e gerir produtos em mercados específicos atribuídos."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorias e subcategorias geridas pela administração."
+    },
+    "/soughtProducts/{soughtId}": {
+      "schema": { "$ref": "#/entities/SoughtProduct" },
+      "description": "Procuras agrupadas de pesquisas sem resultados."
+    },
+    "/soughtProducts/{soughtId}/watchers/{userId}": {
+      "schema": { "$ref": "#/entities/SoughtWatcher" },
+      "description": "Interessados sem PII por procura com controlo de notificação única."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Denúncias submetidas por consumidores para análise administrativa."
+    },
+    "/storeApplications/{appId}": {
+      "schema": { "$ref": "#/entities/StoreApplication" },
+      "description": "Candidaturas de estabelecimentos para verificação."
+    },
+    "/storeApplications/{appId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateDocument" },
+      "description": "Documentos legais privados acessíveis apenas ao titular e administradores."
+    },
+    "/cooperatorSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/CooperatorSubmission" },
+      "description": "Publicações e propostas de alteração submetidas por cooperadores a aguardar aprovação administrativa."
+    },
+    "/priceHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/PriceHistoryEntry" },
+      "description": "Histórico imutável de preços em Kwanzas."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Registo imutável de auditoria de decisões, submissões, denúncias e alterações."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Diretório de lojas físicas verificadas e localizações."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo canónico de produtos com chave de equivalência."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Ofertas de preço em Kwanzas com validade de confirmação de 30 dias."
+    },
+    "/productRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ProductRequest" },
+      "description": "Pedidos manuais de produtos submetidos pelos consumidores."
+    },
+    "/promoInterests/{interestId}": {
+      "schema": { "$ref": "#/entities/SoughtProduct" },
+      "description": "Produtos pesquisados por consumidores para alertas inteligentes de promoções."
+    },
+    "/promoInterests/{interestId}/watchers/{userId}": {
+      "schema": { "$ref": "#/entities/SoughtWatcher" },
+      "description": "Utilizadores interessados em alertas de promoção para uma variante específica."
+    }
+  }
+}
